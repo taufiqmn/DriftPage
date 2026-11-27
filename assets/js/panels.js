@@ -131,6 +131,7 @@ function buildBody() {
     toggle('Autosave', 'autosave'),
     range('Autosave every', 'autosaveInterval', 1, 30, 1, v => v + ' s'),
     toggle('Spellcheck', 'spellcheck'),
+    toggle('Grammar check', 'grammar'),
     toggle('Ask before deleting', 'confirmDelete'),
     range('Zoom step', 'zoomStep', 5, 50, 5, v => v + '%'),
     select('PDFs open as', 'pdfImportMode', [['ask', 'Ask me'], ['image', 'Pictures of the pages'], ['text', 'Editable text']]),

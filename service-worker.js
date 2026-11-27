@@ -1,7 +1,7 @@
 /* Driftpage — offline cache. App shell is cached on install; the large vendor
    libraries are cached the first time they are actually needed, so a fresh
    install stays small. */
-const VERSION = 'driftpage-v2.0.0';
+const VERSION = 'driftpage-v2.1.0';
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
   './assets/css/app.css',
@@ -11,6 +11,7 @@ const SHELL = [
   './assets/js/menus.js', './assets/js/menubar.js', './assets/js/drawui.js',
   './assets/js/panels.js', './assets/js/home.js', './assets/js/actions.js',
   './assets/js/ui.js', './assets/js/files.js', './assets/js/reader.js',
+  './assets/js/grammar.js', './assets/js/grammar-rules.js',
   './assets/icons/icon-192.png', './assets/icons/icon-512.png',
 ];
 

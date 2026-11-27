@@ -17,6 +17,7 @@ import { paintStroke } from './brushes.js';
 import * as inkcolor from './inkcolor.js';
 const { forcePaper, setPaperOverride } = inkcolor;
 import * as A from './actions.js';
+import { initGrammar } from './grammar.js';
 
 applyTheme();
 
@@ -78,6 +79,7 @@ const renderThumbsSoon = debounce(renderThumbs, 240);
 function shortcuts(e) {
   const meta = e.ctrlKey || e.metaKey;
   const key = e.key.toLowerCase();
+  if (e.key === 'F7') { e.preventDefault(); import('./grammar.js').then(g => g.openReview()); return; }
   if (meta && key === 'k') { e.preventDefault(); openPalette(); return; }
   if (meta && key === 's') { e.preventDefault(); A.saveDoc(); return; }
   if (meta && key === 'o') { e.preventDefault(); A.importFiles(); return; }
@@ -104,6 +106,7 @@ function mount() {
   buildPanel(document.getElementById('panel'));
   buildHome(document.getElementById('home'));
   initDrawUi();
+  initGrammar();
   editor.mount(document.getElementById('stage'));
 
   renderThumbs();

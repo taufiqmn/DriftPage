@@ -315,6 +315,8 @@ export function commandList() {
     C('Dark mode', () => setTheme('dark'), { group: 'View', icon: '🌙' }),
     C('Fullscreen', toggleFullscreen, { group: 'View', icon: '⛶', key: 'F11' }),
     C('Word count', wordCount, { group: 'Tools', icon: '🔢' }),
+    C('Review grammar and spelling', () => import('./grammar.js').then(g => g.openReview()), { group: 'Tools', icon: '✎', key: 'F7' }),
+    C('Toggle grammar check', () => import('./grammar.js').then(g => g.toggleGrammar()), { group: 'Tools', icon: '✓' }),
     C('Settings', () => togglePanel('settings'), { group: 'Tools', icon: '⚙', key: 'Ctrl+,' }),
     C('Keyboard shortcuts', showShortcuts, { group: 'Help', icon: '⌨' }),
     C('About Driftpage', showAbout, { group: 'Help', icon: 'ℹ️' }),

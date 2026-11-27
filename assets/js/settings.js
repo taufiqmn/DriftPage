@@ -229,6 +229,7 @@ export const DEFAULTS = {
   fontSize: 16,
   lineHeight: 1.6,
   spellcheck: true,
+  grammar: true,               // offline grammar & spelling suggestions (see grammar.js)
 
   /* input routing */
   inputMode: 'auto',           // auto | penOnly | mouseAsPen

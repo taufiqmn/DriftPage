@@ -192,3 +192,22 @@ electron/               desktop wrapper (npm i && npm start)
 
 Documents live in this browser's IndexedDB. Clearing site data removes them, so
 export anything you want to keep (**File ▸ Download as**).
+
+---
+
+## Grammar & spelling check
+
+Mistakes are underlined as you type — red for spelling, blue for grammar, purple for
+punctuation, amber for style. **Click** an underlined word for a popup with the suggested fix
+(or press **Alt+Enter** to apply the first suggestion). **Tools → Review grammar…** (or **F7**, or
+the "✎ N suggestions" pill in the status bar) lists every issue with *Fix* / *Ignore* and a
+*Fix all* button. Switch it off under **Tools → Grammar check** or in Settings.
+
+It runs entirely in the browser with a built-in rule set (`assets/js/grammar-rules.js`) — your
+text is never uploaded. It catches common misspellings, missing apostrophes, a/an, repeated
+words, subject–verb agreement, their/there/they're, its/it's, then/than, sentence-initial
+capitals and spacing/punctuation slips. English only; Bangla text is left alone.
+
+## Deploying (Vercel)
+
+No build step: Vercel serves the repository root as a static site (`vercel.json`).

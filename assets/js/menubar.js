@@ -15,6 +15,7 @@ import { EXPORT_TARGETS } from './files.js';
 import { PALETTES } from './settings.js';
 import { swatchColor } from './inkcolor.js';
 import * as A from './actions.js';
+import { toggleGrammar, openReview } from './grammar.js';
 
 let bar, toolbar, titleInput, saveState;
 
@@ -224,6 +225,8 @@ function toolsMenu() {
   return [
     { label: 'Word count', icon: '🔢', onClick: A.wordCount },
     { label: 'Spellcheck', checked: settings.get('spellcheck'), onClick: A.toggleSpellcheck },
+    { label: 'Grammar check', checked: settings.get('grammar'), onClick: toggleGrammar },
+    { label: 'Review grammar…', icon: '✎', key: 'F7', onClick: openReview },
     '-',
     { label: 'Command palette', icon: '⌘', key: 'Ctrl+K', onClick: openPalette },
     { label: 'Settings…', icon: '⚙', key: 'Ctrl+,', onClick: () => A.togglePanel('settings') },
