@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-view="home" data-mode="text" data-rails="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
+<title>Driftpage — write, draw, journal, convert</title>
+<meta name="description" content="A writing and drawing workspace in your browser: a Word-style editor, a pressure-sensitive drawing studio with a full brush library, a journal, and an offline document converter.">
+<meta name="theme-color" content="#4f7cff">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="./assets/icons/icon-180.png">
+<link rel="stylesheet" href="./assets/css/app.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- top chrome: menu bar + formatting toolbar, both built in menubar.js -->
+  <header class="menubar" id="menubar"></header>
+
+  <!-- home screen -->
+  <main class="home" id="home" aria-label="Home"></main>
+
+  <!-- editor -->
+  <div class="work" id="work">
+    <aside class="sidebar" id="sidebar" aria-label="Pages">
+      <div class="side-head">
+        <strong>Pages</strong><span class="spacer"></span>
+        <button class="btn icon" id="addPage" title="Add a page">＋</button>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+    </aside>
+
+    <aside class="rail left" id="leftRail" aria-label="Drawing tools"></aside>
+
+    <main class="stage" id="stage" aria-label="Document"></main>
+
+    <aside class="rail right" id="rightRail" aria-label="Objects and colours"></aside>
+
+    <aside class="panel" id="panel" hidden aria-label="Settings"></aside>
+  </div>
+
+  <!-- bottom dock -->
+  <div class="dock" id="dock" aria-label="Input and pages"></div>
+
+  <!-- status bar -->
+  <footer class="status" aria-label="Status">
+    <span class="pill" id="stPage">Page 1 / 1</span>
+    <span id="stWords">0 words</span>
+    <span id="stReading" class="hide-sm">1 min read</span>
+    <span class="spacer"></span>
+    <span id="stMode">Typing</span>
+    <span class="pill" id="stPen" title="How pointers are being treated">Mouse draws</span>
+    <span class="pill" id="stZoom">100%</span>
+  </footer>
+</div>
+
+<noscript>
+  <p style="padding:24px;font-family:system-ui">Driftpage needs JavaScript. Everything runs locally in your browser — nothing is sent anywhere.</p>
+</noscript>
+
+<script type="module" src="./assets/js/app.js"></script>
+</body>
+</html>
