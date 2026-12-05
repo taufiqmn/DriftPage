@@ -69,6 +69,7 @@ function viewMenu() {
       { label: 'Typing', checked: ink.mode === 'text', onClick: () => A.setMode('text') },
       { label: 'Drawing', checked: ink.mode === 'ink', onClick: () => A.setMode('ink') },
     ] },
+    { label: 'Whiteboard (infinite canvas)', icon: '🧑‍🏫', onClick: () => { location.href = './whiteboard.html'; } },
     '-',
     { label: 'Zoom', icon: '🔍', submenu: () => [
       ...[50, 75, 90, 100, 125, 150, 200, 300].map(v => ({ label: v + '%', checked: z === v, onClick: () => A.setZoom(v) })),

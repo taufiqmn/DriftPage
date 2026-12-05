@@ -1,7 +1,7 @@
 /* Driftpage — offline cache. App shell is cached on install; the large vendor
    libraries are cached the first time they are actually needed, so a fresh
    install stays small. */
-const VERSION = 'driftpage-v2.1.0';
+const VERSION = 'driftpage-v2.2.0';
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
   './assets/css/app.css',
@@ -12,13 +12,26 @@ const SHELL = [
   './assets/js/panels.js', './assets/js/home.js', './assets/js/actions.js',
   './assets/js/ui.js', './assets/js/files.js', './assets/js/reader.js',
   './assets/js/grammar.js', './assets/js/grammar-rules.js',
+  './whiteboard.html', './assets/css/whiteboard.css',
+  './assets/js/wb/main.js', './assets/js/wb/geom.js', './assets/js/wb/shapes.js',
+  './assets/js/wb/model.js', './assets/js/wb/scribble.js', './assets/js/wb/render.js',
+  './assets/js/wb/boards.js', './assets/js/wb/buttons.js',
   './assets/icons/icon-192.png', './assets/icons/icon-512.png',
 ];
+
+/* Vercel's cleanUrls redirects *.html, and browsers refuse a redirected
+   response for a page navigation, so store a clean copy. */
+const plain = async (res) => res.redirected
+  ? new Response(await res.blob(), { status: res.status, statusText: res.statusText, headers: res.headers })
+  : res;
 
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
     const cache = await caches.open(VERSION);
-    await Promise.allSettled(SHELL.map(u => cache.add(new Request(u, { cache: 'reload' }))));
+    await Promise.allSettled(SHELL.map(async (u) => {
+      const res = await fetch(new Request(u, { cache: 'reload' }));
+      if (res.ok) await cache.put(u, await plain(res));
+    }));
     self.skipWaiting();
   })());
 });
@@ -41,16 +54,16 @@ self.addEventListener('fetch', (e) => {
     const hit = await cache.match(req, { ignoreSearch: true });
     if (hit) {
       // refresh in the background so an update lands on the next load
-      e.waitUntil(fetch(req).then(r => r.ok && cache.put(req, r.clone())).catch(() => {}));
-      return hit;
+      e.waitUntil(fetch(req).then(async r => r.ok && cache.put(req, await plain(r.clone()))).catch(() => {}));
+      return plain(hit);
     }
     try {
       const res = await fetch(req);
-      if (res.ok) cache.put(req, res.clone());
+      if (res.ok) cache.put(req, await plain(res.clone()));
       return res;
     } catch (err) {
-      const fallback = await cache.match('./index.html');
-      if (req.mode === 'navigate' && fallback) return fallback;
+      const fallback = await cache.match(url.pathname.includes('whiteboard') ? './whiteboard.html' : './index.html');
+      if (req.mode === 'navigate' && fallback) return plain(fallback);
       throw err;
     }
   })());

@@ -59,6 +59,21 @@ from, and the converter.
 
 ---
 
+## Whiteboard
+
+A separate drawing session (`whiteboard.html`, or the **Whiteboard** button on
+the home screen) on an infinite canvas: pen with pressure, highlighter, 30
+shapes, text, sticky notes, images (pick, paste or drop), lasso, lock, layers,
+PNG and board-file export. Boards autosave in this browser.
+
+**Ink remove** (`R`) deletes whatever you scribble back and forth over.
+
+**Pen buttons** maps pen side buttons, the pen's eraser end, tablet express keys
+and mouse buttons to actions. A browser only sees what the tablet driver sends,
+so set the driver to send a click or a keyboard shortcut for each button.
+
+---
+
 ## Brushes
 
 Nineteen to begin with, every one of them editable, duplicable and removable:

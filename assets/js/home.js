@@ -273,6 +273,7 @@ export async function refresh() {
       el('span', { class: 'spacer' }),
       last ? el('button', { class: 'btn ghost', onclick: () => A.openDoc(last.id) }, '↩ Back to “' + trim(last.name) + '”') : null,
       el('button', { class: 'btn', onclick: A.importFiles }, '📂 Open a file'),
+      el('a', { class: 'btn', href: './whiteboard.html', title: 'A separate drawing session on an infinite canvas' }, '🧑‍🏫 Whiteboard'),
       el('button', { class: 'btn primary', onclick: () => A.newDoc('blank') }, '＋ New document'),
     ),
     journalStrip(),

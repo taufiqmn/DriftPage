@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Driftpage Whiteboard</title>
+<meta name="description" content="An infinite whiteboard with pen, shapes, images, scribble-to-erase and customisable pen buttons.">
+<meta name="theme-color" content="#4f7cff">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/icons/icon-192.png" sizes="192x192">
+<link rel="stylesheet" href="./assets/css/app.css">
+<link rel="stylesheet" href="./assets/css/whiteboard.css">
+</head>
+<body class="wb">
+<main id="wbStage"><canvas id="wbCanvas" aria-label="Whiteboard"></canvas></main>
+<header class="wb-top">
+  <div class="wb-card">
+    <a class="wb-btn text" href="./index.html" title="Back to Driftpage">← Home</a>
+    <input id="wbName" aria-label="Board name">
+    <button class="wb-btn text" id="wbBoards">Boards ▾</button>
+    <span id="wbSaved" role="status"></span>
+  </div>
+  <div class="wb-card" id="wbActions"></div>
+</header>
+<div class="wb-bottom">
+  <div class="wb-card" id="wbOptions"></div>
+  <nav class="wb-card" id="wbTools" aria-label="Tools"></nav>
+</div>
+<div class="wb-card wb-zoom">
+  <button class="wb-btn" id="wbZoomOut" aria-label="Zoom out">−</button>
+  <button class="wb-btn text" id="wbZoom" title="Back to 100%">100%</button>
+  <button class="wb-btn" id="wbZoomIn" aria-label="Zoom in">＋</button>
+  <button class="wb-btn" id="wbFit" title="Show everything (1)" aria-label="Show everything">⛶</button>
+</div>
+<aside id="wbPanel" class="wb-panel" hidden aria-label="Pen and ink settings"></aside>
+<div id="wbToast" class="wb-toast" role="status" hidden></div>
+<script type="module" src="./assets/js/wb/main.js"></script>
+</body>
+</html>
